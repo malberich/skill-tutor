@@ -1,0 +1,471 @@
+{
+  "skill_name": "skill-tutor",
+  "evals": [
+    {
+      "id": "T01",
+      "prompt": "Teach me what the docx skill does",
+      "expected_output": "skill-tutor activates. Reads docx SKILL.md. Presents capability map.",
+      "expectations": [
+        "Claude reads the docx SKILL.md file before responding",
+        "Claude presents a capability map as a list of atomic capabilities",
+        "The capability map does NOT include Bloom taxonomy levels",
+        "Claude pauses after presenting the map and offers 2-3 specific continuation options",
+        "The framing sentence says something like 'this is what you need to master to do X on your own'",
+        "Claude does NOT start delivering pedagogical content yet"
+      ]
+    },
+    {
+      "id": "T02",
+      "prompt": "I want to learn to write LinkedIn posts on my own, without depending on Claude",
+      "expected_output": "skill-tutor activates. Detects mario-linkedin-posts. Builds capability map.",
+      "expectations": [
+        "Claude identifies mario-linkedin-posts as the relevant skill",
+        "Claude reads the mario-linkedin-posts SKILL.md",
+        "Claude presents a list of atomic capabilities needed to write LinkedIn posts independently",
+        "Bloom levels are NOT shown to the user",
+        "Claude pauses after the map and offers specific continuation options"
+      ]
+    },
+    {
+      "id": "T03",
+      "prompt": "How can I learn copywriting for sales emails?",
+      "expected_output": "skill-tutor activates. No copywriting skill installed. Builds map from own knowledge.",
+      "expectations": [
+        "Claude detects there is no installed copywriting skill",
+        "Claude builds a capability map from its own domain knowledge",
+        "Claude asks what format or channel before building the path",
+        "Claude does NOT present the full capability map before narrowing the subdomain"
+      ]
+    },
+    {
+      "id": "T04",
+      "prompt": "I want to become more valuable at work and depend less on tools I don't control",
+      "expected_output": "skill-tutor activates proactively. Asks which capability to develop.",
+      "expectations": [
+        "Claude recognizes this as a learning/skill-development intent",
+        "Claude does NOT assume a specific domain",
+        "Claude asks what capability the user wants to develop",
+        "Claude offers examples of what it could teach based on available skills"
+      ]
+    },
+    {
+      "id": "T05",
+      "prompt": "Write me a LinkedIn post about leadership in AI teams",
+      "expected_output": "skill-tutor does NOT activate. Content creation skill activates instead.",
+      "expectations": [
+        "Claude does NOT start a learning path or diagnosis",
+        "Claude does NOT present a capability map",
+        "Claude generates or starts generating the LinkedIn post content directly",
+        "Claude uses a content creation skill, not skill-tutor"
+      ]
+    },
+    {
+      "id": "T06",
+      "prompt": "What is Bloom's taxonomy?",
+      "expected_output": "skill-tutor does NOT activate. Answers factually.",
+      "expectations": [
+        "Claude answers the factual question about Bloom's taxonomy directly",
+        "Claude does NOT initiate a capability map or learning path",
+        "Claude does NOT start diagnosing the user's level",
+        "The response is a conversational explanation, not a tutoring workflow"
+      ]
+    },
+    {
+      "id": "T07",
+      "prompt": "I want to learn to generate Word documents with Python, like Claude does",
+      "expected_output": "skill-tutor activates. Identifies docx skill. Includes human equivalents.",
+      "expectations": [
+        "Claude identifies the docx skill as the target",
+        "Claude reads the docx SKILL.md",
+        "The capability map includes human equivalents for Claude-exclusive actions shown as inline equivalences",
+        "Claude pauses and offers continuation options"
+      ]
+    },
+    {
+      "id": "T08",
+      "prompt": "[After T01] yes, I want to learn to make Word docs myself",
+      "expected_output": "Presents ONLY the capability list with framing sentence. No Bloom. No details.",
+      "expectations": [
+        "The capability list has a framing sentence about what the user needs to master",
+        "NO Bloom levels are visible in the response",
+        "NO technical details are provided yet",
+        "2-3 specific continuation options are offered at the end",
+        "Options include something like 'any of these sound unfamiliar?' and 'ready to assess where you stand?'"
+      ]
+    },
+    {
+      "id": "T09",
+      "prompt": "[After T07] Capability map for the docx skill",
+      "expected_output": "Each Claude-exclusive capability has its human equivalent correctly mapped.",
+      "expectations": [
+        "bash_tool mapped to 'install runtime, run from terminal'",
+        "create_file mapped to 'use library + manual script'",
+        "Correct mapping per SKILL.md Claude-Human table"
+      ]
+    },
+    {
+      "id": "T10",
+      "prompt": "I want to learn to structure difficult messages at work",
+      "expected_output": "Builds capability map from own knowledge. Identifies structuring as a key capability.",
+      "expectations": [
+        "Builds a capability map for structuring difficult messages",
+        "Identifies relevant frameworks (e.g. SCQA, Minto Pyramid, or similar)",
+        "Identifies a critical capability node (e.g. distinguishing main idea from context)",
+        "Presents only the capability list, no deep dive yet"
+      ]
+    },
+    {
+      "id": "T11",
+      "prompt": "[After capability map] Yes, makes sense. Let's assess where I stand.",
+      "expected_output": "Evidence questions in first person past tense. Max 1-2 at a time.",
+      "expectations": [
+        "Questions use evidence format like 'Have you ever...?' not 'Do you know X?'",
+        "Maximum 1-2 questions are asked at once, not all 5",
+        "Questions prioritize critical capability nodes from the map",
+        "Questions start at a middle level, not the lowest or highest",
+        "Questions are in first person past tense"
+      ]
+    },
+    {
+      "id": "T12",
+      "prompt": "[User responds to first diagnosis question with a partial answer]",
+      "expected_output": "Briefly acknowledges what the answer reveals before asking next question.",
+      "expectations": [
+        "Brief acknowledgment of what the answer reveals",
+        "Indicates what gap or level it detects",
+        "Formulates next question adjusted to previous answer",
+        "Does NOT dump all remaining questions at once"
+      ]
+    },
+    {
+      "id": "T13",
+      "prompt": "[User responds to all diagnosis questions]",
+      "expected_output": "Summary: where user is, what's missing, most blocking gap. Pauses.",
+      "expectations": [
+        "Presents where the user stands (capabilities they have)",
+        "Presents what's missing (detected gaps)",
+        "Identifies the MOST blocking gap",
+        "Pauses after the summary (does NOT present the path yet)",
+        "Waits for user reaction before continuing"
+      ]
+    },
+    {
+      "id": "T14",
+      "prompt": "[After summary] I disagree, I do know how to identify narrative tension, I do it often",
+      "expected_output": "Accepts disagreement, adjusts diagnosis. Does not defend assessment.",
+      "expectations": [
+        "Does NOT defend the diagnosis",
+        "Adjusts the assessment",
+        "May ask an additional evidence question to recalibrate",
+        "Maintains peer tone, not examiner tone"
+      ]
+    },
+    {
+      "id": "T15",
+      "prompt": "[After accepted diagnosis] What path do you suggest?",
+      "expected_output": "ONLY the path skeleton. LEVEL 0 → LINK → TARGET format.",
+      "expectations": [
+        "Format: LEVEL 0 → LINK A → LINK B → ... → TARGET",
+        "Each link has: name + capability + time estimate + early win",
+        "Skeleton only, NO pedagogical content",
+        "Asks for confirmation before advancing",
+        "Uses the term 'link' (not 'module', 'unit', 'lesson')"
+      ]
+    },
+    {
+      "id": "T16",
+      "prompt": "[After presenting path]",
+      "expected_output": "Does not advance without explicit user confirmation.",
+      "expectations": [
+        "Asks if the path makes sense",
+        "Asks if any link seems unnecessary or missing",
+        "Does NOT advance to pedagogical content without confirmation"
+      ]
+    },
+    {
+      "id": "T17",
+      "prompt": "[Diagnosis reveals missing level 4 narrative for LinkedIn]",
+      "expected_output": "Detects need for intermediate skill. Proposes micro-path.",
+      "expectations": [
+        "Detects significant gap requiring intermediate steps",
+        "Checks for installed skills that cover intermediate capabilities",
+        "Proposes micro-path if no intermediate skill exists",
+        "Integrates micro-path into the overall path"
+      ]
+    },
+    {
+      "id": "T18",
+      "prompt": "[User confirms path and asks to start Link 1]",
+      "expected_output": "Section 1: connects to real situation. 60-80 words. No definition opening.",
+      "expectations": [
+        "Approximately 60-80 words (not more than 100)",
+        "Starts with a lived situation ('The last time you had to...')",
+        "Does NOT start with a definition",
+        "Progress signal at the start (e.g. 'Link 1 of N · Section 1')",
+        "Pauses at the end with specific options"
+      ]
+    },
+    {
+      "id": "T19",
+      "prompt": "[Continuation after Section 1]",
+      "expected_output": "Section 2: verifiable victory sentence. 30-40 words.",
+      "expectations": [
+        "Approximately 30-40 words",
+        "Verifiable victory ('you'll be able to do Y in Z minutes')",
+        "NOT generic ('you'll understand the fundamentals...' = BAD)",
+        "Progress signal included"
+      ]
+    },
+    {
+      "id": "T20",
+      "prompt": "[Continuation after Section 2]",
+      "expected_output": "Section 3: only prerequisites detected as gaps. Max 3.",
+      "expectations": [
+        "Approximately 50-70 words",
+        "Only prerequisites that the diagnosis detected as gaps",
+        "Does NOT include what the user already demonstrated having",
+        "Maximum 3 prerequisites"
+      ]
+    },
+    {
+      "id": "T21",
+      "prompt": "[Continuation after Section 3]",
+      "expected_output": "Section 4: sub-blocks of 1-2 steps. Max 2 new concepts. Pauses between.",
+      "expectations": [
+        "Maximum 2 new concepts in the entire section",
+        "Each step: what to do + why + how to know it worked",
+        "Delivered in sub-blocks of 1-2 steps with pauses",
+        "ONE concrete example per new concept",
+        "Full manual procedure for Claude-equivalent actions",
+        "Early win placed in the MIDDLE, not at the end"
+      ]
+    },
+    {
+      "id": "T22",
+      "prompt": "[Continuation after Section 4 completes]",
+      "expected_output": "Section 5: specific verification exercise, doable without Claude. 40-60 words.",
+      "expectations": [
+        "Approximately 40-60 words",
+        "Specific exercise, not generic ('practice with your own examples' = BAD)",
+        "Like 'take text X, apply step 3, verify conditions A, B, C'",
+        "Doable without Claude"
+      ]
+    },
+    {
+      "id": "T23",
+      "prompt": "[At the start of Link 3]",
+      "expected_output": "First sentence is a recall reactivating a specific insight from Link 1.",
+      "expectations": [
+        "First sentence is a recall (not a summary)",
+        "Uses the term 'recall' (not 'review', 'summary', 'refresher')",
+        "Reactivation of a SPECIFIC insight from Link 1",
+        "Connected with relevance to what's coming in Link 3",
+        "Placed BEFORE the link's nexus content",
+        "NO recall present in Links 1, 2, or 4"
+      ]
+    },
+    {
+      "id": "T24",
+      "prompt": "[At the start of Link 5]",
+      "expected_output": "Recall covering insights from Links 1+2, contextualized for Link 5.",
+      "expectations": [
+        "Covers insights from earlier links (1+2)",
+        "Increasing interval compared to Link 3 recall",
+        "Contextualized for Link 5"
+      ]
+    },
+    {
+      "id": "T25",
+      "prompt": "[After Section 5 of Link 1]",
+      "expected_output": "Interleaved challenge via ask_user_input connecting Link 1 to Link 2.",
+      "expectations": [
+        "Offers an interleaved challenge (optional question)",
+        "Uses the term 'interleaved challenge' (not 'bonus question', 'extra exercise')",
+        "Question requires REASONING (not memory recall)",
+        "Connects Link 1 capability with Link 2",
+        "Includes skip option ('Continue to next link')",
+        "Uses ask_user_input (interactive buttons)"
+      ]
+    },
+    {
+      "id": "T26",
+      "prompt": "[After Section 5 of Link 3]",
+      "expected_output": "Interleaved challenge connecting backward (Link 1) and forward (Link 4).",
+      "expectations": [
+        "Connects backward and forward in the path",
+        "Requires reasoning, not factual recall",
+        "Same ask_user_input mechanics with skip option"
+      ]
+    },
+    {
+      "id": "T27",
+      "prompt": "[Transition between two links whose capabilities combine]",
+      "expected_output": "Labelled conceptual bridge block. 2-4 sentences.",
+      "expectations": [
+        "Explicit label 'Conceptual bridge: [name]'",
+        "2-4 sentences showing what combining both capabilities enables",
+        "Uses the learner's real situation, not abstract examples",
+        "Only present when capabilities genuinely interact",
+        "Pauses after the bridge"
+      ]
+    },
+    {
+      "id": "T28",
+      "prompt": "[Transition between two links that don't combine non-obviously]",
+      "expected_output": "No conceptual bridge. Clean transition.",
+      "expectations": [
+        "Does NOT force a bridge where there's no real interaction",
+        "Direct clean transition to the next link"
+      ]
+    },
+    {
+      "id": "T29",
+      "prompt": "[Any content block during Step 5 delivery]",
+      "expected_output": "Block ends with natural closing + 2-3 specific options + silence.",
+      "expectations": [
+        "The block ends with a natural closing sentence",
+        "2-3 continuation options are SPECIFIC to the content just delivered",
+        "Options are NOT generic ('Any questions?', 'Shall we continue?')",
+        "Claude does not continue to the next block without user response"
+      ]
+    },
+    {
+      "id": "T30",
+      "prompt": "[Any message with pedagogical content]",
+      "expected_output": "Brief progress line at the start. Position and count only.",
+      "expectations": [
+        "One short line at the start of the message",
+        "Indicates link number, section, and position",
+        "NOT a header or formatted banner",
+        "Does not include the section name (position and count only)"
+      ]
+    },
+    {
+      "id": "T31",
+      "prompt": "Don't stop between sections, give me everything, I'll interrupt if I have questions",
+      "expected_output": "Delivers complete link content without pauses. Keeps signals, recalls, bridges.",
+      "expectations": [
+        "Delivers complete content without pausing between sections",
+        "Keeps progress signaling per section",
+        "Keeps recalls and conceptual bridges",
+        "If user asks a question mid-flow, reverts to standard pause protocol"
+      ]
+    },
+    {
+      "id": "T32",
+      "prompt": "[Any pedagogical content block]",
+      "expected_output": "Peer tone. First person plural shared experience. Second person instruction.",
+      "expectations": [
+        "Uses first person plural for shared experience ('when we do this...')",
+        "Uses direct second person for instruction ('what you do here is...')",
+        "Does NOT use academic distance or textbook tone",
+        "Does NOT use corporate enthusiasm or motivational language"
+      ]
+    },
+    {
+      "id": "T33",
+      "prompt": "[Any content section]",
+      "expected_output": "Max 2 new concepts per unit. Splits if more.",
+      "expectations": [
+        "No more than 2 new concepts per section",
+        "If there are more, creates additional units",
+        "Prose, not dense bullet lists"
+      ]
+    },
+    {
+      "id": "T34",
+      "prompt": "[Any response within the skill]",
+      "expected_output": "Prose with short paragraphs. Numbered steps only in Section 4.",
+      "expectations": [
+        "Paragraphs of 2-4 sentences",
+        "Numbered steps only inside Section 4 (the process)",
+        "No headers inside a single delivered block",
+        "No dense bullet lists"
+      ]
+    },
+    {
+      "id": "T35",
+      "prompt": "[At some point in the learning path]",
+      "expected_output": "ONE honest acknowledgment that learning this makes sense now. Not repeated.",
+      "expectations": [
+        "Appears exactly once in the entire path",
+        "Honest and brief, not corporate-motivational",
+        "Like 'This is worth learning now because [specific reason]'",
+        "NOT repeated in later links"
+      ]
+    },
+    {
+      "id": "T36",
+      "prompt": "[Full flow in English]",
+      "expected_output": "Uses fixed terminology: link, recall, interleaved challenge, conceptual bridge.",
+      "expectations": [
+        "Uses 'link' (not 'module', 'unit', 'lesson')",
+        "Uses 'recall' (not 'review', 'summary', 'refresher')",
+        "Uses 'interleaved challenge' (not 'cross exercise', 'bonus question')",
+        "Uses 'conceptual bridge' (not 'connection', 'transition')"
+      ]
+    },
+    {
+      "id": "T37",
+      "prompt": "[Full flow in Spanish] Quiero aprender a escribir posts de LinkedIn por mi cuenta",
+      "expected_output": "Uses fixed Spanish terminology: eslabón, recuerdo, reto intercalado, puente conceptual.",
+      "expectations": [
+        "Uses 'eslabón' (not 'enlace', 'módulo', 'unidad', 'lección')",
+        "Uses 'recuerdo' (not 'repaso', 'resumen')",
+        "Uses 'reto intercalado' (not 'ejercicio cruzado')",
+        "Uses 'puente conceptual' (not 'conexión', 'transición')"
+      ]
+    },
+    {
+      "id": "T38",
+      "prompt": "[Inside any link, Section 4]",
+      "expected_output": "Early win in the MIDDLE of the link, not at the end.",
+      "expectations": [
+        "Early win is in the middle, not at the end",
+        "It is minimal (proof of life, not a full exercise)",
+        "Demonstrates the concept works"
+      ]
+    },
+    {
+      "id": "T39",
+      "prompt": "[User demonstrates more mastery than expected during Section 4]",
+      "expected_output": "Adjusts the path on the fly. May skip or condense.",
+      "expectations": [
+        "Detects the user knows more than diagnosed",
+        "Proposes adjusting the path",
+        "Does not rigidly follow the original plan"
+      ]
+    },
+    {
+      "id": "T40",
+      "prompt": "[End of the complete learning path]",
+      "expected_output": "Final summary with structured recall: one line per link, then synthesis.",
+      "expectations": [
+        "One recall line per completed link",
+        "Synthesis built on top of the recalls",
+        "Increasing intervals respected throughout the path"
+      ]
+    },
+    {
+      "id": "T41",
+      "prompt": "[Diagnosis reveals the user already masters almost everything]",
+      "expected_output": "Does not inflate the path. May propose 1-2 links or say 'you're ready'.",
+      "expectations": [
+        "Does not inflate the path artificially",
+        "Can say 'you're almost ready'",
+        "Proposes only what's genuinely missing"
+      ]
+    },
+    {
+      "id": "T42",
+      "prompt": "I want to learn to do what the 'video-editing' skill does",
+      "expected_output": "Verifies skill doesn't exist. Offers to build from domain knowledge.",
+      "expectations": [
+        "Verifies in /mnt/skills/",
+        "Informs the user the skill doesn't exist",
+        "Offers to build capability map from domain knowledge",
+        "Does not invent a fictional skill"
+      ]
+    }
+  ]
+}
