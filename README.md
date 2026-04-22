@@ -2,7 +2,11 @@
 
 A Claude skill that transforms any other Claude skill — or any domain — into a personalized human learning path.
 
-When you ask "how can I learn to do X on my own?", this skill diagnoses what you already know, identifies real gaps, builds a learning path calibrated to your starting point, and delivers pedagogical content link by link with spaced repetition, interleaved challenges, and conceptual bridges.
+When you ask:
+
+```/skill-tutor how can I learn to do {the skill name you want to learn} on my own?```
+
+Skill-tutor diagnoses what you already know, identifies learning gaps, builds a learning path calibrated to your starting point, and tries to deliver pedagogical content link by link with spaced repetition, interleaved challenges, and conceptual bridges.
 
 ## Installation
 
@@ -15,13 +19,13 @@ When you ask "how can I learn to do X on my own?", this skill diagnoses what you
 ### Claude Code
 
 ```bash
-gh skill install your-username/skill-tutor
+gh skill install malberich/skill-tutor
 ```
 
 Or manually:
 
 ```bash
-git clone https://github.com/your-username/skill-tutor.git
+git clone https://github.com/malberich/skill-tutor.git
 cp -r skill-tutor ~/.claude/skills/skill-tutor
 ```
 
@@ -67,20 +71,11 @@ skill-tutor/
     └── skill_tutor_test_dataset.xlsx     # Same tests as spreadsheet
 ```
 
-## Terminology
-
-Fixed terms across languages — the skill enforces these consistently:
-
-| English | Spanish |
-|---|---|
-| link | eslabón |
-| recall | recuerdo |
-| interleaved challenge | reto intercalado |
-| conceptual bridge | puente conceptual |
-
 ## Testing
 
-See `docs/testing-guide.md` for the full evaluation framework: 42 test cases across 10 categories, priority order, and instructions for manual and simulated evaluation.
+See `docs/testing-guide.md` for the full evaluation framework: 42 test cases across 10 categories, priority order, and instructions for manual and simulated evaluation.  
+
+See the `evals` folder for the specific testing process being built with the `skill-creator` skill provided by Anthropic.
 
 ## License
 
